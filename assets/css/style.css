@@ -1,0 +1,138 @@
+/* =============================
+   FUSION ENGINEERING
+   Global Website Styling
+============================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #142b40;
+    --secondary: #355a75;
+    --accent: #527b98;
+    --silver: #aab8c4;
+    --light: #e7ecf0;
+    --white: #ffffff;
+    --text: #182c3c;
+    --muted: #647582;
+    --border: #dce4ea;
+
+    --shadow: 0 10px 35px rgba(20, 43, 64, 0.08);
+    --transition: 0.3s ease;
+}
+
+/* Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Manrope', Arial, sans-serif;
+    background: var(--white);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Typography */
+
+h1, h2, h3, h4 {
+    color: var(--primary);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+p {
+    color: var(--muted);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 5px;
+}
+
+/* Container */
+
+.container {
+    width: 90%;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* Text Selection */
+
+::selection {
+    background: var(--secondary);
+    color: var(--white);
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--secondary);
+    border-radius: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .container {
+        width: 92%;
+    }
+
+    body {
+        font-size: 15px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

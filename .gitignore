@@ -1,0 +1,19 @@
+# Database credentials
+/config/db.php
+.env
+.env.*
+
+# Database backups
+*.sql
+
+# Admin account creation
+create-admin.php
+db-test.php
+
+# Temporary files
+*.log
+*.zip
+*.tmp
+
+# Editor settings
+.vscode/

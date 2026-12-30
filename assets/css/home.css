@@ -1,0 +1,1328 @@
+/* =====================================
+   FUSION ENGINEERING - HOME PAGE
+===================================== */
+
+.fusion-hero {
+    position: relative;
+    min-height: 720px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+
+    background: radial-gradient(
+        ellipse at 80% 40%,
+        #164c79 0%,
+        #062747 40%,
+        #03162c 75%,
+        #020e1e 100%
+    );
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.fusion-hero *,
+.fusion-assistant * {
+    box-sizing: border-box;
+}
+
+/* ANIMATED BACKGROUND */
+
+.fusion-hero .engineering-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background-image:
+        linear-gradient(
+            rgba(80, 175, 255, 0.045) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(80, 175, 255, 0.045) 1px,
+            transparent 1px
+        );
+
+    background-size: 70px 70px;
+    animation: fusionGrid 20s linear infinite;
+}
+
+.fusion-hero .hero-light {
+    position: absolute;
+    inset: -50%;
+    z-index: -1;
+
+    background: conic-gradient(
+        transparent,
+        rgba(0, 150, 255, 0.09),
+        transparent 25%
+    );
+
+    animation: fusionRotate 30s linear infinite;
+}
+
+/* MAIN LAYOUT */
+
+.fusion-hero .hero-container {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 1600px;
+
+    margin: auto;
+    padding: 65px 0 160px;
+
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.fusion-hero .hero-content {
+    min-width: 0;
+    animation: fusionEntrance 1.2s ease both;
+}
+
+/* TOP TAGLINE */
+
+.fusion-hero .hero-tag {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    color: #e1ebf5;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+
+    margin-bottom: 25px;
+}
+
+.fusion-hero .hero-tag span {
+    width: 35px;
+    height: 4px;
+    background: #00aaff;
+    border-radius: 5px;
+}
+
+.fusion-hero .hero-tag b {
+    color: #007bc3;
+    font-weight: 400;
+}
+
+/* MAIN TITLE */
+
+.fusion-hero .hero-title {
+    margin: 0;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1.12;
+}
+
+/* METALLIC FUSION TEXT */
+
+.fusion-hero .metal-text {
+    display: block;
+
+    font-size: clamp(60px, 7.2vw, 115px);
+    font-weight: 900;
+    letter-spacing: -3px;
+
+    background: linear-gradient(
+        115deg,
+        #657889 0%,
+        #dce7f1 15%,
+        #ffffff 27%,
+        #8b9ba9 42%,
+        #ffffff 55%,
+        #b3c2cf 70%,
+        #627487 85%,
+        #ffffff 100%
+    );
+
+    background-size: 300% 100%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-stroke:
+        1px rgba(255, 255, 255, 0.65);
+
+    filter:
+        drop-shadow(0 3px 0 #607080)
+        drop-shadow(0 6px 3px #000814);
+
+    animation: fusionMetal 6s linear infinite;
+}
+
+/* ENGINEERING TEXT */
+
+.fusion-hero .engineering-text {
+    display: block;
+
+    font-size: clamp(30px, 4.1vw, 65px);
+    font-weight: 900;
+    letter-spacing: 0;
+
+    margin-top: 8px;
+
+    background: linear-gradient(
+        110deg,
+        #0076d4,
+        #00bfff,
+        #c1f3ff,
+        #0098f0,
+        #0054b3
+    );
+
+    background-size: 300% 100%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    filter:
+        drop-shadow(0 3px 0 #003e70)
+        drop-shadow(0 0 8px rgba(0, 174, 255, 0.25));
+
+    animation: fusionMetal 5s linear infinite;
+}
+
+/* MOVING BLUE UNDERLINE */
+
+.fusion-hero .hero-line {
+    position: relative;
+
+    width: 100%;
+    height: 3px;
+
+    margin: 30px 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #0087d6,
+        transparent
+    );
+
+    overflow: hidden;
+}
+
+.fusion-hero .hero-line::after {
+    content: "";
+
+    position: absolute;
+
+    width: 30%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #00c3ff,
+        #ffffff,
+        #00c3ff,
+        transparent
+    );
+
+    animation: fusionLine 3s linear infinite;
+}
+
+/* DESCRIPTION */
+
+.fusion-hero .hero-description {
+    color: #e5edf5;
+
+    font-size: 19px;
+    line-height: 1.75;
+
+    max-width: 560px;
+
+    padding-left: 22px;
+    margin: 0 0 35px;
+
+    border-left: 5px solid #009fe8;
+}
+
+/* EXPLORE PRODUCTS BUTTON */
+
+.fusion-hero .hero-button {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 30px;
+
+    padding: 17px 32px;
+
+    background: linear-gradient(
+        135deg,
+        #104d82,
+        #031a38,
+        #0b4478
+    );
+
+    border: 2px solid #79d5ff;
+    border-radius: 10px;
+
+    color: #ffffff;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    box-shadow:
+        inset 0 0 10px rgba(0, 174, 255, 0.3),
+        0 0 15px rgba(0, 174, 255, 0.25);
+
+    transform: skewX(-12deg);
+
+    overflow: hidden;
+    transition: 0.35s ease;
+}
+
+.fusion-hero .hero-button span {
+    display: inline-block;
+    transform: skewX(12deg);
+}
+
+.fusion-hero .hero-button:hover {
+    background: #0069a8;
+    color: #ffffff;
+
+    transform: skewX(-12deg) translateY(-4px);
+
+    box-shadow:
+        0 0 25px rgba(0, 174, 255, 0.5);
+}
+
+.fusion-hero .button-arrow {
+    font-size: 28px;
+    animation: fusionArrow 2s ease-in-out infinite;
+}
+
+/* RIGHT SIDE IMAGE */
+
+.fusion-hero .hero-visual {
+    position: relative;
+
+    min-width: 0;
+    padding: 20px 35px;
+
+    animation: fusionVisual 1.4s ease both;
+}
+
+/* SLANTING IMAGE FRAME */
+
+.fusion-hero .machine-frame {
+    position: relative;
+
+    height: 440px;
+    padding: 6px;
+
+    border: 2px solid #77d8ff;
+    border-radius: 55px 30px;
+
+    background: linear-gradient(
+        120deg,
+        #ffffff,
+        #0098ed,
+        #073b69,
+        #ffffff,
+        #00bfff
+    );
+
+    background-size: 300% 300%;
+
+    transform: skewX(-12deg);
+
+    box-shadow:
+        0 0 12px #008fd4,
+        0 0 30px rgba(0, 174, 255, 0.25);
+
+    overflow: hidden;
+
+    z-index: 3;
+
+    animation:
+        fusionFrame 5s linear infinite,
+        fusionFloat 6s ease-in-out infinite;
+}
+
+.fusion-hero .machine-image {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    border: 3px solid #e3f3ff;
+    border-radius: 47px 23px;
+
+    overflow: hidden;
+}
+
+.fusion-hero .machine-image img {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    width: 135%;
+    max-width: none;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transform: translateX(-50%) skewX(12deg);
+}
+
+/* MOVING IMAGE LIGHT */
+
+.fusion-hero .image-shine {
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 40%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.16),
+        transparent
+    );
+
+    pointer-events: none;
+
+    animation: fusionImageShine 7s ease-in-out infinite;
+}
+
+/* ROTATING TECHNICAL CIRCLES */
+
+.fusion-hero .technical-ring {
+    position: absolute;
+
+    top: -65px;
+    left: -20px;
+
+    width: 340px;
+    height: 340px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.fusion-hero .ring-one {
+    border: 2px solid rgba(0, 170, 255, 0.5);
+    border-bottom-color: transparent;
+
+    animation: fusionRotate 25s linear infinite;
+}
+
+.fusion-hero .ring-two {
+    width: 310px;
+    height: 310px;
+
+    top: -50px;
+    left: -5px;
+
+    border: 2px dashed rgba(0, 180, 255, 0.6);
+
+    animation: fusionRotate 35s linear infinite reverse;
+}
+
+.fusion-hero .ring-three {
+    width: 280px;
+    height: 280px;
+
+    top: -35px;
+    left: 10px;
+
+    border: 2px solid rgba(0, 170, 255, 0.2);
+    border-top-color: #00bfff;
+
+    animation: fusionRotate 15s linear infinite;
+}
+
+/* METALLIC WAVES */
+
+.fusion-hero .hero-waves {
+    position: absolute;
+
+    bottom: -2px;
+    left: 0;
+
+    width: 100%;
+    height: 150px;
+
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.fusion-hero .hero-waves svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.fusion-hero .wave-silver {
+    animation: fusionWave 8s ease-in-out infinite alternate;
+}
+
+.fusion-hero .wave-blue {
+    animation: fusionWave 6s ease-in-out infinite alternate-reverse;
+}
+
+.fusion-hero .wave-front {
+    animation: fusionWave 10s ease-in-out infinite alternate;
+}
+
+/* =====================================
+   HERO ANIMATIONS
+===================================== */
+
+@keyframes fusionGrid {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 70px 70px;
+    }
+}
+
+@keyframes fusionRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fusionMetal {
+    from {
+        background-position: 0% 50%;
+    }
+
+    to {
+        background-position: 300% 50%;
+    }
+}
+
+@keyframes fusionEntrance {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fusionVisual {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fusionLine {
+    from {
+        left: -30%;
+    }
+
+    to {
+        left: 100%;
+    }
+}
+
+@keyframes fusionArrow {
+    0%, 100% {
+        transform: skewX(12deg) translateX(0);
+    }
+
+    50% {
+        transform: skewX(12deg) translateX(7px);
+    }
+}
+
+@keyframes fusionFrame {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes fusionFloat {
+    0%, 100% {
+        transform: skewX(-12deg) translateY(0);
+    }
+
+    50% {
+        transform: skewX(-12deg) translateY(-8px);
+    }
+}
+
+@keyframes fusionImageShine {
+    0%, 20% {
+        left: -100%;
+    }
+
+    70%, 100% {
+        left: 150%;
+    }
+}
+
+@keyframes fusionWave {
+    from {
+        transform: translateX(-2%) translateY(0);
+    }
+
+    to {
+        transform: translateX(2%) translateY(8px);
+    }
+}
+
+/* =====================================
+   FUSION AI ROBOT ASSISTANT
+===================================== */
+
+.fusion-assistant {
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    z-index: 9999;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* FLOATING ROBOT ICON */
+
+.assistant-toggle {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 68px;
+    height: 68px;
+
+    background: linear-gradient(
+        145deg,
+        #126ba5,
+        #062b4c
+    );
+
+    border: 2px solid #8bdcff;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.25),
+        0 0 15px rgba(0, 174, 255, 0.3);
+
+    animation: assistantFloat 3s ease-in-out infinite;
+
+    transition: 0.3s ease;
+}
+
+.assistant-toggle:hover {
+    background: #087db9;
+
+    box-shadow:
+        0 0 25px rgba(0, 174, 255, 0.6);
+}
+
+.assistant-toggle svg {
+    display: block;
+}
+
+/* ASSISTANT POPUP */
+
+.assistant-popup {
+    position: absolute;
+
+    right: 0;
+    bottom: 85px;
+
+    width: 340px;
+
+    max-width: calc(100vw - 40px);
+    max-height: calc(100dvh - 130px);
+
+    background: #ffffff;
+
+    border: 1px solid #c7dce9;
+    border-radius: 18px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    box-shadow:
+        0 15px 50px rgba(0, 25, 50, 0.25);
+
+    animation: assistantOpen 0.35s ease both;
+}
+
+.assistant-popup[hidden] {
+    display: none !important;
+}
+
+/* POPUP HEADER */
+
+.assistant-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 20px;
+
+    background: linear-gradient(
+        120deg,
+        #041e38,
+        #075b90
+    );
+
+    color: #ffffff;
+}
+
+.assistant-header-info h3 {
+    margin: 0 0 5px;
+
+    font-size: 18px;
+    font-weight: 700;
+
+    color: #ffffff;
+}
+
+.assistant-header-info span {
+    font-size: 12px;
+    color: #b7d9ef;
+}
+
+#closeAssistant {
+    width: 32px;
+    height: 32px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    color: #ffffff;
+
+    font-size: 25px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+#closeAssistant:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* POPUP BODY */
+
+.assistant-body {
+    padding: 25px 20px;
+
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse at top,
+        #e7f5ff,
+        #ffffff 65%
+    );
+}
+
+/* ROBOT AVATAR */
+
+.robot-avatar {
+    position: relative;
+
+    width: 145px;
+    height: 155px;
+
+    margin: 0 auto 15px;
+
+    animation: robotFloating 3s ease-in-out infinite;
+}
+
+/* ANTENNA */
+
+.robot-antenna {
+    position: absolute;
+
+    top: 7px;
+    left: 50%;
+
+    width: 5px;
+    height: 25px;
+
+    background: #64869e;
+
+    transform: translateX(-50%);
+}
+
+.robot-antenna::before {
+    content: "";
+
+    position: absolute;
+
+    top: -6px;
+    left: -4px;
+
+    width: 13px;
+    height: 13px;
+
+    background: #00c3ff;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px #00bfff;
+
+    animation: robotAntenna 2s ease-in-out infinite;
+}
+
+/* ROBOT HEAD */
+
+.robot-head {
+    position: absolute;
+
+    top: 30px;
+    left: 12px;
+
+    width: 121px;
+    height: 96px;
+
+    border: 2px solid #9fb6c8;
+    border-radius: 35px;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #d4e1ec,
+        #8da7bb
+    );
+
+    box-shadow:
+        inset 0 3px 8px #ffffff,
+        0 6px 15px rgba(0, 50, 90, 0.18);
+}
+
+/* ROBOT EARS */
+
+.robot-ear {
+    position: absolute;
+
+    top: 28px;
+
+    width: 13px;
+    height: 36px;
+
+    background: linear-gradient(
+        #b9cbd8,
+        #537d9b
+    );
+
+    border-radius: 8px;
+}
+
+.robot-ear-left {
+    left: -12px;
+}
+
+.robot-ear-right {
+    right: -12px;
+}
+
+/* ROBOT FACE */
+
+.robot-face {
+    position: absolute;
+
+    top: 15px;
+    left: 10px;
+    right: 10px;
+    bottom: 14px;
+
+    background: linear-gradient(
+        145deg,
+        #092b45,
+        #031523
+    );
+
+    border: 2px solid #557b96;
+    border-radius: 22px;
+
+    box-shadow: inset 0 0 12px #000000;
+}
+
+/* ROBOT EYES */
+
+.robot-eyes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 23px;
+
+    margin-top: 17px;
+}
+
+.robot-eyes span {
+    display: block;
+
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+
+    background: #00d5ff;
+
+    box-shadow:
+        0 0 8px #00bfff,
+        0 0 15px #00bfff;
+
+    animation: robotBlink 5s infinite;
+}
+
+/* ROBOT MOUTH */
+
+.robot-mouth {
+    width: 24px;
+    height: 9px;
+
+    margin: 12px auto 0;
+
+    border-bottom: 3px solid #00d5ff;
+    border-radius: 0 0 15px 15px;
+}
+
+.robot-avatar.speaking .robot-mouth {
+    background: #00d5ff;
+
+    border: none;
+    border-radius: 50%;
+
+    animation: robotTalking 0.3s ease-in-out infinite;
+}
+
+/* ROBOT NECK */
+
+.robot-neck {
+    position: absolute;
+
+    top: 130px;
+    left: 50%;
+
+    width: 65px;
+    height: 18px;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        145deg,
+        #dbe8f2,
+        #7897af
+    );
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 4px 8px rgba(0, 30, 60, 0.12);
+}
+
+/* WELCOME MESSAGE */
+
+.assistant-welcome {
+    margin: 8px 0 12px;
+
+    color: #082f50;
+
+    font-size: 19px;
+    line-height: 1.5;
+    font-weight: 700;
+}
+
+.assistant-description {
+    margin: 0;
+
+    color: #536779;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* VOICE WAVES */
+
+.voice-wave {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    height: 40px;
+
+    margin-top: 18px;
+}
+
+.voice-wave span {
+    width: 5px;
+    height: 8px;
+
+    background: linear-gradient(
+        #00c8ff,
+        #07558d
+    );
+
+    border-radius: 10px;
+}
+
+.voice-wave.active span {
+    animation: assistantVoiceWave
+        0.8s ease-in-out infinite alternate;
+}
+
+.voice-wave span:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.voice-wave span:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.voice-wave span:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.voice-wave span:nth-child(4) {
+    animation-delay: 0.5s;
+}
+
+.voice-wave span:nth-child(5) {
+    animation-delay: 0.15s;
+}
+
+.voice-wave span:nth-child(6) {
+    animation-delay: 0.4s;
+}
+
+.voice-wave span:nth-child(7) {
+    animation-delay: 0.25s;
+}
+
+/* VOICE STATUS */
+
+.voice-status {
+    color: #678094;
+
+    font-size: 12px;
+
+    margin: 4px 0 18px;
+}
+
+/* REPLAY BUTTON */
+
+.replay-voice {
+    padding: 11px 23px;
+
+    background: linear-gradient(
+        135deg,
+        #0b649c,
+        #062c4d
+    );
+
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.replay-voice:hover {
+    background: #087fb8;
+    transform: translateY(-2px);
+}
+
+/* POPUP FOOTER */
+
+.assistant-footer {
+    padding: 12px;
+
+    background: #f0f5f9;
+
+    border-top: 1px solid #dce6ed;
+
+    color: #657b8d;
+
+    text-align: center;
+    font-size: 11px;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.fusion-assistant button:focus-visible,
+.fusion-hero .hero-button:focus-visible {
+    outline: 3px solid #00a8ef;
+    outline-offset: 4px;
+}
+
+/* =====================================
+   ROBOT ANIMATIONS
+===================================== */
+
+@keyframes assistantFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes assistantOpen {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes robotFloating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes robotBlink {
+    0%, 44%, 48%, 100% {
+        transform: scaleY(1);
+    }
+
+    46% {
+        transform: scaleY(0.1);
+    }
+}
+
+@keyframes robotTalking {
+    0%, 100% {
+        height: 4px;
+        transform: scaleX(0.8);
+    }
+
+    50% {
+        height: 13px;
+        transform: scaleX(1.1);
+    }
+}
+
+@keyframes robotAntenna {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes assistantVoiceWave {
+    from {
+        height: 7px;
+    }
+
+    to {
+        height: 34px;
+    }
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1100px) {
+
+    .fusion-hero .hero-container {
+        gap: 25px;
+    }
+
+    .fusion-hero .hero-tag {
+        font-size: 11px;
+        gap: 8px;
+    }
+
+    .fusion-hero .machine-frame {
+        height: 380px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .fusion-hero .hero-container {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .fusion-hero .hero-content {
+        text-align: center;
+    }
+
+    .fusion-hero .hero-tag {
+        justify-content: center;
+    }
+
+    .fusion-hero .hero-description {
+        margin: 0 auto 30px;
+        padding-left: 0;
+        border-left: none;
+    }
+
+    .fusion-hero .hero-visual {
+        width: 100%;
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .fusion-hero .machine-frame {
+        height: 380px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .fusion-hero {
+        min-height: auto;
+    }
+
+    .fusion-hero .hero-container {
+        padding: 45px 0 100px;
+        gap: 35px;
+    }
+
+    .fusion-hero .metal-text {
+        font-size: clamp(48px, 15vw, 80px);
+        letter-spacing: -1px;
+    }
+
+    .fusion-hero .engineering-text {
+        font-size: clamp(24px, 7.5vw, 42px);
+    }
+
+    .fusion-hero .hero-tag {
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+
+    .fusion-hero .hero-description {
+        font-size: 16px;
+    }
+
+    .fusion-hero .hero-visual {
+        padding: 15px 25px;
+    }
+
+    .fusion-hero .machine-frame {
+        height: 260px;
+        border-radius: 30px 15px;
+    }
+
+    .fusion-hero .machine-image {
+        border-radius: 23px 8px;
+    }
+
+    .fusion-hero .technical-ring {
+        width: 180px;
+        height: 180px;
+        top: -20px;
+    }
+
+    .fusion-hero .hero-waves {
+        height: 85px;
+    }
+
+    .fusion-assistant {
+        right: 15px;
+        bottom: 18px;
+    }
+
+    .assistant-toggle {
+        width: 58px;
+        height: 58px;
+    }
+
+    .assistant-popup {
+        width: 310px;
+        bottom: 75px;
+    }
+
+    .assistant-body {
+        padding: 18px 15px;
+    }
+
+    .assistant-welcome {
+        font-size: 17px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .fusion-hero *,
+    .fusion-hero *::before,
+    .fusion-hero *::after,
+    .fusion-assistant *,
+    .fusion-assistant *::before,
+    .fusion-assistant *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .fusion-hero .hero-visual {
+        translate: none !important;
+    }
+}
